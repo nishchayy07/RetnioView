@@ -1,15 +1,8 @@
 import {
-  Activity,
-  Layers,
   CheckCircle,
-  Home,
-  ClipboardList,
-  BarChart3,
-  User,
   MapPin,
   RefreshCw,
   Share2,
-  Camera,
   Upload,
   ActivitySquare
 } from "lucide-react";
