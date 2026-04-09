@@ -13,6 +13,7 @@ export function RetinalHealthGauge({ score }: RetinalHealthGaugeProps) {
   ];
 
   const getScoreColor = (s: number) => {
+    if (s === 0) return "#e5e7eb";
     if (s >= 80) return "#10b981";
     if (s >= 60) return "#f59e0b";
     return "#ef4444";
@@ -36,14 +37,14 @@ export function RetinalHealthGauge({ score }: RetinalHealthGaugeProps) {
             dataKey="value"
           >
             <Cell fill={scoreColor} />
-            <Cell fill="#e5e7eb" />
+            <Cell fill="#f3f4f6" />
           </Pie>
         </PieChart>
       </ResponsiveContainer>
 
       {/* Score Display */}
       <div className="absolute bottom-8 flex flex-col items-center">
-        <div className="text-5xl font-bold text-gray-900">{score}</div>
+        <div className={`text-5xl font-bold ${score === 0 ? 'text-gray-300' : 'text-gray-900'}`}>{score === 0 ? '--' : score}</div>
         <div className="text-sm text-gray-500 mt-1">out of 100</div>
       </div>
     </div>
